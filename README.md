@@ -163,6 +163,7 @@ Each `USER Message` stores a unique `Snapshot` state of VAR variables, flags, te
 - `https://openrouter.ai/api/v1` (OpenRouter API).
 - `https://api.groq.com/openai/v1` (Groq API).
 - `https://api.mistral.ai/v1` (Mistral API).
+- `https://net.beaverai.org/v1` (BeaverNet API).
 
 ### allOrigins:
 
