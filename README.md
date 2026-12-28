@@ -9,7 +9,7 @@ https://github.com/user-attachments/assets/e0d3f51d-e8ca-4f71-b9f4-cdcd587f82e5
 - **Lorebook:** Dynamically injects text, macro scripts, images.
 - **Macro Engine:** Built-in macro scripting language.
 - **OpenAI-compatible API:** The most widely supported standard, chat-completion format.
-- **Open Source:** under the Apache 2.0 License.
+- **Open Source:** Under the Apache 2.0 License.
 
 ### What's new?
 - New `Subgroups` function to store Chats.
