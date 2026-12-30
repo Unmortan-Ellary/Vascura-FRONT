@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vascura FRONT v0.438</title>
+    <title>Vascura FRONT v0.439</title>
     <style>
         html {
             height: 100%;
@@ -30,7 +30,7 @@
             --action-btn-bg: rgba(255, 255, 255, 0.1);
             --action-btn-hover: rgba(255, 255, 255, 0.2);
             --action-btn-size: 22px;
-            --action-btn-icon-size: 12px;
+            --action-btn-icon-size: 15px;
             --chat-locked-bg: #1a1a1a;
             --chat-locked-text: #555555;
             --chat-locked-border: #333333;
@@ -156,6 +156,8 @@
             min-height: 125vh;
             overflow: hidden;
             zoom: 0.8; /* Scale interface to 80% of original size */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .container {
@@ -266,6 +268,7 @@
         .icon-btn {
             width: 36px;
             height: 36px;
+            padding: 0;
             background-color: var(--accent);
             color: white;
             border: none;
@@ -274,7 +277,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 20px;
             transition: background-color 0.2s;
         }
 
@@ -294,12 +297,15 @@
             padding: 4px;
         }
 
-        /* Chats Header Separator */
-        .chats-header-separator {
-            color: var(--text-secondary);
+        /* Chats / Settings Header Separator (thin divider) */
+        .chats-header-separator, .settings-separator {
+            width: 1px;
+            height: 16px;
             margin: 0 5px;
-            font-weight: normal;
+            background-color: var(--text-secondary);
+            border-radius: 1px;
             user-select: none;
+            flex-shrink: 0;
         }
 
         /* Group styles */
@@ -479,6 +485,7 @@
         .chat-action-btn {
             background-color: var(--action-btn-bg);
             border: none;
+            padding: 0;
             color: var(--text-primary);
             cursor: pointer;
             width: var(--action-btn-size);
@@ -697,12 +704,15 @@
             align-items: center;
         }
 
-        /* Lore Book Separator Style */
+        /* Lore Book Separator Style (thin divider) */
         .lore-separator {
-            color: var(--text-secondary);
+            width: 1px;
+            height: 16px;
             margin: 0 8px;
-            font-weight: normal;
+            background-color: var(--text-secondary);
+            border-radius: 1px;
             user-select: none;
+            flex-shrink: 0;
         }
 
         .lore-btn {
@@ -711,12 +721,13 @@
             border: none;
             width: 36px;
             height: 36px;
+            padding: 0;
             border-radius: 4px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 20px;
             transition: background-color 0.2s, transform 0.1s;
         }
 
@@ -1031,6 +1042,7 @@
         .message-action-btn {
             background-color: var(--action-btn-bg);
             border: none;
+            padding: 0;
             color: var(--text-primary);
             cursor: pointer;
             width: var(--action-btn-size);
@@ -1400,6 +1412,8 @@
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
         }
 
         .modal-container {
@@ -1616,7 +1630,7 @@
             border: none;
             color: var(--text-primary);
             cursor: pointer;
-            font-size: 16px;
+            font-size: 18px;
             padding: 0;
             width: 24px;
             height: 24px;
@@ -1834,7 +1848,8 @@
             /* Match sizes */
             width: var(--action-btn-size);      /* 22px */
             height: var(--action-btn-size);     /* 22px */
-            font-size: var(--action-btn-icon-size); /* 12px */
+            font-size: var(--action-btn-icon-size); /* 15px */
+            padding: 0;
             
             display: none; /* Hidden by default */
             align-items: center;
@@ -1853,6 +1868,62 @@
         .lore-image-decoration:hover .lore-image-delete-btn {
             display: flex;
         }
+
+        /* ── Icon & Visual Polish ── */
+
+        /* Inline SVG icons: align with adjacent text, never shrink */
+        .search-icon svg, .tab-icon svg {
+            vertical-align: middle;
+        }
+
+        button svg {
+            flex-shrink: 0;
+        }
+
+        /* Keyboard focus ring (uses theme accent) */
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* ── Functional Icon Colors (small action buttons only; header & global buttons stay white) ── */
+        .ic-folder, .ic-folderOpen { color: #ffd54f; }
+        .ic-plus { color: #81c784; }
+        .ic-copy { color: #4dd0e1; }
+        .ic-trash, .ic-x { color: #e57373; }
+        .ic-ban { color: #f44336; }
+        .ic-check { color: #a5d6a7; }
+        .ic-pencil { color: #fb8c00; }
+        .ic-eraser { color: #ff8a65; }
+        .ic-zap { color: #ffee58; }
+        .ic-brain { color: #ce93d8; }
+        .ic-pin { color: #f06292; }
+        .ic-image { color: #f48fb1; }
+        .ic-refresh { color: #64b5f6; }
+
+        .white-theme .ic-folder, .white-theme .ic-folderOpen { color: #f9a825; }
+        .white-theme .ic-plus { color: #2e7d32; }
+        .white-theme .ic-copy { color: #00838f; }
+        .white-theme .ic-trash, .white-theme .ic-x { color: #c62828; }
+        .white-theme .ic-ban { color: #c62828; }
+        .white-theme .ic-check { color: #2e7d32; }
+        .white-theme .ic-pencil { color: #ef6c00; }
+        .white-theme .ic-eraser { color: #d84315; }
+        .white-theme .ic-zap { color: #f9a825; }
+        .white-theme .ic-brain { color: #8e24aa; }
+        .white-theme .ic-pin { color: #ad1457; }
+        .white-theme .ic-image { color: #c2185b; }
+        .white-theme .ic-refresh { color: #1565c0; }
+
+        /* Header & Lorebook global buttons keep white icons; stateful buttons encode state via background */
+        :is(.icon-btn, .lore-btn:not(.action-btn):not(:disabled), .lore-btn.active-toggle, .message-action-btn.active) > svg {
+            color: white;
+        }
+
+        /* Disabled buttons: icon follows the disabled text color */
+        button:disabled svg {
+            color: inherit;
+        }
     </style>
 </head>
 <body>
@@ -1862,10 +1933,10 @@
             <div class="chats-header">
                 <h2>Chats</h2>
                 <div class="chats-header-actions">
-                    <button class="icon-btn" id="lore-book-btn" title="Lorebook (F8)" style="width: 36px; height: 36px; padding: 0;">📖</button>
-                    <span class="chats-header-separator">|</span>
-                    <button class="icon-btn" id="new-chat-btn" title="New Chat (Use Current Settings)">+</button>
-                    <button class="icon-btn" id="new-group-btn" title="New Group">📁</button>
+                    <button class="icon-btn" id="lore-book-btn" title="Lorebook (F8)"><svg class="ic-book" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></button>
+                    <span class="chats-header-separator"></span>
+                    <button class="icon-btn" id="new-chat-btn" title="New Chat (Use Current Settings)"><svg class="ic-plus" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+                    <button class="icon-btn" id="new-group-btn" title="New Group"><svg class="ic-folderPlus" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg></button>
                 </div>
             </div>
             <div class="chats-list" id="chats-list">
@@ -1881,7 +1952,7 @@
                     <div class="dialogue-title" id="dialogue-title">Select a chat or create a new one</div>
                 </div>
                 <div class="status-indicator">
-                    <a href="https://github.com/Unmortan-Ellary/Vascura-FRONT" target="_blank" class="brand-link">// Vascura FRONT v0.438</a>
+                    <a href="https://github.com/Unmortan-Ellary/Vascura-FRONT" target="_blank" class="brand-link">// Vascura FRONT v0.439</a>
                     <div class="status-dot" id="status-dot"></div>
                     <span id="status-text">Disconnected</span>
                 </div>
@@ -1896,11 +1967,11 @@
             </div>
             <div class="dialogue-input">
                 <div class="completion-suggestion" id="completion-suggestion">
-                    <span class="tab-icon">⇥</span>
+                    <span class="tab-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12H3"/><path d="m11 18 6-6-6-6"/><path d="M21 5v14"/></svg></span>
                     <span id="completion-text"></span>
                 </div>
                 <div class="search-status" id="search-status">
-                    <span class="search-icon">🔍</span>
+                    <span class="search-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
                     <span id="search-status-text">Searching the web...</span>
                 </div>
                 <div class="dialogue-input-container">
@@ -1916,11 +1987,11 @@
             <div class="settings-header">
                 <div class="settings-title">Settings</div>
                 <div class="settings-actions">
-                    <button class="icon-btn" id="copy-settings-btn" title="Copy Settings (N/A System Prompt)">📋</button>
-                    <button class="icon-btn" id="paste-settings-btn" title="Paste Settings (N/A System Prompt)">📝</button>
-                    <span style="color: var(--text-secondary); margin: 0 5px;">|</span>
-                    <button class="icon-btn" id="export-btn" title="Export">📤</button>
-                    <button class="icon-btn" id="import-btn" title="Import">📥</button>
+                    <button class="icon-btn" id="copy-settings-btn" title="Copy Settings (N/A System Prompt)"><svg class="ic-copy" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                    <button class="icon-btn" id="paste-settings-btn" title="Paste Settings (N/A System Prompt)"><svg class="ic-paste" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></button>
+                    <span class="settings-separator"></span>
+                    <button class="icon-btn" id="export-btn" title="Export"><svg class="ic-upload" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></button>
+                    <button class="icon-btn" id="import-btn" title="Import"><svg class="ic-download" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
                 </div>
             </div>
             <div class="settings-content">
@@ -2184,7 +2255,7 @@
     <div class="debug-window" id="debug-window">
         <div class="debug-header">
             <div class="debug-title">Debug</div>
-            <button class="debug-close" id="debug-close">✕</button>
+            <button class="debug-close" id="debug-close"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
         <div class="debug-content">
             <div class="debug-section">
@@ -2207,6 +2278,36 @@
     </div>
 
     <script>
+        // ── Inline SVG Icon Set (modern stroke icons; inherit currentColor so both themes work) ──
+        const ICONS = {
+            book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+            folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+            folderPlus: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>',
+            folderOpen: '<path d="m6 14 1.45-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.55 6a2 2 0 0 1-1.94 1.5H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H18a2 2 0 0 1 2 2v2"/>',
+            plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+            search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+            copy: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+            paste: '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>',
+            upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+            download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+            trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+            pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+            eraser: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
+            ban: '<circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>',
+            check: '<polyline points="20 6 9 17 4 12"/>',
+            x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+            chevronUp: '<polyline points="18 15 12 9 6 15"/>',
+            chevronDown: '<polyline points="6 9 12 15 18 9"/>',
+            image: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+            pin: '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1z"/>',
+            zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+            globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+            refresh: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+            brain: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>',
+            power: '<path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>'
+        };
+        const icon = name => `<svg class="ic-${name}" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
         // Application State
         const app = {
             chats: [],
@@ -3755,7 +3856,7 @@
                 const newSubgroupBtn = document.createElement('button');
                 newSubgroupBtn.className = 'chat-action-btn';
                 newSubgroupBtn.title = 'New Subgroup';
-                newSubgroupBtn.textContent = '📂';   // open-folder icon
+                newSubgroupBtn.innerHTML = icon('folderOpen');   // open-folder icon
                 newSubgroupBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     if (!app.isGenerating && !app.webSearch.isSearching) {
@@ -3769,7 +3870,7 @@
             const renameBtn = document.createElement('button');
             renameBtn.className = 'chat-action-btn';
             renameBtn.title = 'Rename';
-            renameBtn.textContent = '✏️';
+            renameBtn.innerHTML = icon('pencil');
             renameBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (!app.isGenerating && !app.webSearch.isSearching) {
@@ -3781,7 +3882,7 @@
             const deleteBtn = document.createElement('button');
             deleteBtn.className = 'chat-action-btn';
             deleteBtn.title = 'Delete';
-            deleteBtn.textContent = '🗑️';
+            deleteBtn.innerHTML = icon('trash');
             deleteBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (!app.isGenerating && !app.webSearch.isSearching) {
@@ -3862,11 +3963,11 @@
                 <div class="chat-item-title">${chat.title}</div>
                 <div class="chat-item-date">${formattedDate}</div>
                 <div class="chat-item-actions">
-                    <button class="chat-action-btn" title="Copy">📋</button>
-                    <button class="chat-action-btn" title="Rename">✏️</button>
-                    <button class="chat-action-btn" title="Move to Group">📁</button>
-                    <button class="chat-action-btn clean-chat" title="Clean Chat History (Reset Chat)">🧹</button>
-                    <button class="chat-action-btn delete-chat" title="Delete">🗑️</button>
+                    <button class="chat-action-btn" title="Copy">${icon('copy')}</button>
+                    <button class="chat-action-btn" title="Rename">${icon('pencil')}</button>
+                    <button class="chat-action-btn" title="Move to Group">${icon('folder')}</button>
+                    <button class="chat-action-btn clean-chat" title="Clean Chat History (Reset Chat)">${icon('eraser')}</button>
+                    <button class="chat-action-btn delete-chat" title="Delete">${icon('trash')}</button>
                 </div>
             `;
 
@@ -4333,20 +4434,20 @@
             
             if (message.role === 'user') {
                 actionsDiv.innerHTML = `
-                    <button class="message-action-btn react-message" title="React / Search">⚡</button>
-                    <button class="message-action-btn ignore-message" title="Ignore">🚫</button>
-                    <button class="message-action-btn copy-message" title="Copy (Hold ALT to Duplicate)">📋</button>
-                    <button class="message-action-btn delete-message" title="Delete">🗑️</button>
+                    <button class="message-action-btn react-message" title="React / Search">${icon('zap')}</button>
+                    <button class="message-action-btn ignore-message" title="Ignore">${icon('ban')}</button>
+                    <button class="message-action-btn copy-message" title="Copy (Hold ALT to Duplicate)">${icon('copy')}</button>
+                    <button class="message-action-btn delete-message" title="Delete">${icon('trash')}</button>
                 `;
             } else {
-                // THINKING: Added 🧠 Thinking button
+                // THINKING: Added Thinking button (brain icon)
                 actionsDiv.innerHTML = `
-                    <button class="message-action-btn thinking-message" title="Show Thinking">🧠</button>
-                    <button class="message-action-btn regenerate-message" title="Regenerate (N/A Search)">🔄</button>
-                    <button class="message-action-btn continue-message" title="Continue (N/A Search)">➕</button>
-                    <button class="message-action-btn ignore-message" title="Ignore">🚫</button>
-                    <button class="message-action-btn copy-message" title="Copy (Hold ALT to Duplicate)">📋</button>
-                    <button class="message-action-btn delete-message" title="Delete">🗑️</button>
+                    <button class="message-action-btn thinking-message" title="Show Thinking">${icon('brain')}</button>
+                    <button class="message-action-btn regenerate-message" title="Regenerate (N/A Search)">${icon('refresh')}</button>
+                    <button class="message-action-btn continue-message" title="Continue (N/A Search)">${icon('plus')}</button>
+                    <button class="message-action-btn ignore-message" title="Ignore">${icon('ban')}</button>
+                    <button class="message-action-btn copy-message" title="Copy (Hold ALT to Duplicate)">${icon('copy')}</button>
+                    <button class="message-action-btn delete-message" title="Delete">${icon('trash')}</button>
                 `;
             }
             
@@ -4366,7 +4467,7 @@
             if (ignoreBtn) {
                 ignoreBtn.disabled = false; 
                 if (message.ignored) {
-                    ignoreBtn.textContent = '✅';
+                    ignoreBtn.innerHTML = icon('check');
                     ignoreBtn.title = 'Unignore';
                 }
             }
@@ -5641,7 +5742,7 @@
                          class="lore-decoration-image" 
                          alt="${decoration.entryName}"
                          draggable="false">
-                    <button class="lore-image-delete-btn" title="Delete Image">🗑️</button>
+                    <button class="lore-image-delete-btn" title="Delete Image">${icon('trash')}</button>
                 </div>
             `;
             
@@ -9300,21 +9401,21 @@
                 // --- Button HTML Construction ---
                 let imageBtnHtml = '';
                 if (entry.image) {
-                    imageBtnHtml = `<button class="lore-btn action-btn delete-lore-image" title="Delete Image" data-index="${index}">❌</button>`;
+                    imageBtnHtml = `<button class="lore-btn action-btn delete-lore-image" title="Delete Image" data-index="${index}">${icon('x')}</button>`;
                 } else {
-                    imageBtnHtml = `<button class="lore-btn action-btn add-lore-image" title="Add Image" data-index="${index}">🖼️</button>`;
+                    imageBtnHtml = `<button class="lore-btn action-btn add-lore-image" title="Add Image" data-index="${index}">${icon('image')}</button>`;
                 }
 
                 // Move Up / Move Down buttons (left side)
                 let moveUpBtnHtml = '';
                 let moveDownBtnHtml = '';
-                
+
                 if (index > 0) {
-                    moveUpBtnHtml = `<button class="lore-btn action-btn move-entry-up" title="Move Up" data-index="${index}">▲</button>`;
+                    moveUpBtnHtml = `<button class="lore-btn action-btn move-entry-up" title="Move Up" data-index="${index}">${icon('chevronUp')}</button>`;
                 }
-                
+
                 if (index < chat.loreBook.entries.length - 1) {
-                    moveDownBtnHtml = `<button class="lore-btn action-btn move-entry-down" title="Move Down" data-index="${index}">▼</button>`;
+                    moveDownBtnHtml = `<button class="lore-btn action-btn move-entry-down" title="Move Down" data-index="${index}">${icon('chevronDown')}</button>`;
                 }
 
                 let htmlContent = imageHtml;
@@ -9359,13 +9460,13 @@
 
                 htmlContent += `
                     <button class="lore-btn action-btn always-active-entry ${entry.alwaysActive ? 'active-toggle' : 'inactive-toggle'}" title="${entry.alwaysActive ? 'Pin to System Prompt (Enabled)' : 'Pin to System Prompt (Disabled)'}" data-index="${index}">
-                            📌
+                            ${icon('pin')}
                     </button>
                     <button class="lore-btn action-btn toggle-entry" title="${entry.active ? 'Ignore' : 'Unignore'}" data-index="${index}">
-                        ${entry.active ? '✅' : '🚫'}
+                        ${entry.active ? icon('check') : icon('ban')}
                     </button>
-                    <button class="lore-btn action-btn copy-entry" title="Copy" data-index="${index}">📋</button>
-                    <button class="lore-btn action-btn delete-entry" title="Delete" data-index="${index}">🗑️</button>
+                    <button class="lore-btn action-btn copy-entry" title="Copy" data-index="${index}">${icon('copy')}</button>
+                    <button class="lore-btn action-btn delete-entry" title="Delete" data-index="${index}">${icon('trash')}</button>
                 </div>`;
 
                 entryDiv.innerHTML = htmlContent;
@@ -9378,24 +9479,24 @@
 
             const isLoreEnabled = chat.loreBook.enabled;
             const toggleBtnColor = isLoreEnabled ? 'var(--accent)' : 'var(--error)';
-            const toggleBtnIcon = isLoreEnabled ? '⚡' : '⛔'; 
+            const toggleBtnIcon = isLoreEnabled ? icon('zap') : icon('power');
             const toggleBtnTitle = isLoreEnabled ? 'Lorebook (Enabled)' : 'Lorebook (Disabled)';
-            
+
             const hasSearchContext = app.webSearch.debug.systemMessage && app.webSearch.debug.systemMessage.trim().length > 0;
-            
+
             globalActions.innerHTML = `
-                <button class="lore-btn" id="create-lore-entry" title="Create New Entry">➕</button>
+                <button class="lore-btn" id="create-lore-entry" title="Create New Entry">${icon('plus')}</button>
                 <button class="lore-btn" id="create-lore-entry-search" title="Create New Entry (Last Web Search)" ${!hasSearchContext ? 'disabled' : ''}>
-                    🌐
+                    ${icon('globe')}
                 </button>
-                <span class="lore-separator">|</span>
+                <span class="lore-separator"></span>
                 <button class="lore-btn" id="toggle-lorebook-processing" title="${toggleBtnTitle}" style="background-color: ${toggleBtnColor}">
                     ${toggleBtnIcon}
                 </button>
-                <button class="lore-btn" id="clean-lore-book" title="Delete Lorebook">🗑️</button>
-                <span class="lore-separator">|</span>
-                <button class="lore-btn" id="export-lore-book" title="Export Lorebook">📤</button>
-                <button class="lore-btn" id="import-lore-book" title="Import Lorebook">📥</button>
+                <button class="lore-btn" id="clean-lore-book" title="Delete Lorebook">${icon('trash')}</button>
+                <span class="lore-separator"></span>
+                <button class="lore-btn" id="export-lore-book" title="Export Lorebook">${icon('upload')}</button>
+                <button class="lore-btn" id="import-lore-book" title="Import Lorebook">${icon('download')}</button>
             `;
             
             container.appendChild(globalActions);
